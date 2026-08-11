@@ -1,0 +1,16 @@
+langchain
+langchain-core
+langchain-classic
+langchain-groq
+langchain-huggingface
+langchain-postgres
+langchain-community
+langchain-text-splitters
+psycopg[binary]
+pypdf
+python-dotenv
+fastapi
+uvicorn
+streamlit
+requests
+sentence-transformers
