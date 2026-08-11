@@ -16,6 +16,15 @@ from langchain_postgres import PGVector
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_classic.chains.combine_documents import create_stuff_documents_chain
 from langchain_classic.chains import create_retrieval_chain
+from langchain_community.cache import RedisCache
+from langchain_core.globals import set_llm_cache
+import redis
+
+# Set up Redis caching once, at module load time -- applies to
+# every LLM call made afterward, automatically, no extra code
+# needed anywhere else in the chain.
+redis_client = redis.Redis(host="localhost", port=6379, db=0)
+set_llm_cache(RedisCache(redis_client))
 
 load_dotenv()
 
